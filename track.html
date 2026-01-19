@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Track Appointment</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: url('images/track-bg.jpg') no-repeat center center/cover;
+      text-align: center;
+      padding: 50px;
+    }
+
+    h2 {
+      margin-bottom: 30px;
+      color: #fff;
+    }
+
+    .tracking-box {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      max-width: 500px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    .tracking-box p {
+      font-size: 18px;
+      margin: 15px 0;
+      color: #333;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #e17055;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #d35400;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Track Your Appointment</h2>
+
+  <div class="tracking-box" id="trackingBox">
+    <p>Number of patients ahead: <span id="patientsWaiting">--</span></p>
+    <p>Recommended arrival time: <span id="arrivalTime">--:--</span></p>
+    <button onclick="getQueue()">Check Status</button>
+  </div>
+
+  <script>
+    function getQueue() {
+      const waiting = Math.floor(Math.random() * 10) + 1;
+      const now = new Date();
+      now.setMinutes(now.getMinutes() + waiting * 5);
+      const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      document.getElementById("patientsWaiting").textContent = waiting;
+      document.getElementById("arrivalTime").textContent = time;
+    }
+  </script>
+
+</body>
+</html>

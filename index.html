@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Queue-Free Hospital Appointments</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="overlay">
+    <!-- Title inside the overlay -->
+    <div class="header-box">
+      <h1>Queue-Free Hospital Booking</h1>
+    </div>
+
+    <!-- Subtitle -->
+    <h2>Skip the Wait. Book Your Appointment Online.</h2>
+
+    <!-- Search Box -->
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="Search hospital name..." />
+      <button onclick="searchHospital()">Search</button>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="buttons">
+      <a href="booking.html">Book Appointment</a>
+      <a href="track.html">Track Appointment</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Queue-Free Healthcare. All rights reserved.
+  </footer>
+
+  <script>
+    function searchHospital() {
+      const query = document.getElementById("searchInput").value.trim();
+      if (query) {
+        alert("Searching for hospital: " + query);
+      }
+    }
+  </script>
+</body>
+</html>

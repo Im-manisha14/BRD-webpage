@@ -1,0 +1,18 @@
+name: brd_mobile_app
+description: BRD Queue Free Healthcare App
+publish_to: 'none'
+version: 1.0.0
+environment:
+  sdk: '>=2.17.0 <3.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.2
+  provider: ^6.0.0
+  uuid: ^3.0.7
+flutter:
+  uses-material-design: true
+  assets:
+    - images/index-bg.jpg
+    - images/booking-bg.jpg
+    - images/track-bg.jpg

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book Appointment</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('images/booking-bg.jpg') no-repeat center center/cover;
+
+    }
+
+    .overlay {
+      background-color: rgba(255, 255, 255, 0.9);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    form {
+      background: #fff;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .gender-options {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .gender-options label {
+      font-weight: 500;
+    }
+
+    button {
+      padding: 12px 25px;
+      background-color: #6c5ce7;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    .result {
+      text-align: center;
+      margin-top: 20px;
+      background-color: #dff9fb;
+      padding: 20px;
+      border-radius: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="overlay">
+  <h2>Book Your Hospital Appointment</h2>
+
+  <form onsubmit="generateAppointment(event)">
+    <input type="text" placeholder="Your Name" id="name" required />
+
+    <select id="hospital" required>
+      <option value="">Select Hospital</option>
+      <option value="City Hospital">City Hospital</option>
+      <option value="Green Valley Medical">Green Valley Medical</option>
+      <option value="Sunshine Clinic">Sunshine Clinic</option>
+    </select>
+
+    <select id="sickness" required>
+      <option value="">Select Sickness</option>
+      <option value="Fever">Fever</option>
+      <option value="Cold">Cold</option>
+      <option value="Stomach Problem">Stomach Problem</option>
+      <option value="Headache">Headache</option>
+    </select>
+
+    <input type="number" placeholder="Age" id="age" min="0" max="120" required />
+
+    <div class="gender-options">
+      <label><input type="radio" name="gender" value="Male" required /> Male</label>
+      <label><input type="radio" name="gender" value="Female" required /> Female</label>
+      <label><input type="radio" name="gender" value="Other" required /> Other</label>
+    </div>
+
+    <input type="tel" placeholder="Mobile Number" id="mobile" required />
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <div class="result" id="resultBox">
+    <h3>Appointment Confirmed!</h3>
+    <p>Appointment Number: <span id="appointmentNo"></span></p>
+    <p>Visit Time: <span id="visitTime"></span></p>
+  </div>
+</div>
+
+<script>
+  function generateAppointment(event) {
+    event.preventDefault();
+    const number = Math.floor(Math.random() * 1000) + 1;
+    const timeSlots = ["10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM"];
+    const time = timeSlots[Math.floor(Math.random() * timeSlots.length)];
+
+    document.getElementById("appointmentNo").textContent = "APPT-" + number;
+    document.getElementById("visitTime").textContent = time;
+    document.getElementById("resultBox").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
